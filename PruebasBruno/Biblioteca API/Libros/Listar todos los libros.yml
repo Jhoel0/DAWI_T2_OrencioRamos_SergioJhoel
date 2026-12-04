@@ -1,0 +1,64 @@
+info:
+  name: Listar todos los libros
+  type: http
+  seq: 2
+  tags:
+    - Libros
+
+http:
+  method: GET
+  url: "{{baseUrl}}/api/libros"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response
+    description: Listado obtenido correctamente
+    request:
+      url: "{{baseUrl}}/api/libros"
+      method: GET
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          [
+            {
+              "id": 1,
+              "titulo": "Clean Code",
+              "autor": "Robert C. Martin",
+              "isbn": "9780132350884",
+              "stock": 7
+            }
+          ]
+  - name: 500 Response
+    description: Error interno del servidor
+    request:
+      url: "{{baseUrl}}/api/libros"
+      method: GET
+    response:
+      status: 500
+      statusText: Internal Server Error
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "timestamp": "",
+            "status": 404,
+            "error": "Not Found",
+            "message": "",
+            "path": "/api/libros/100"
+          }

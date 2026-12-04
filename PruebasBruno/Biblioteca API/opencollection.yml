@@ -1,0 +1,14 @@
+opencollection: 1.0.0
+
+info:
+  name: Biblioteca API
+
+docs:
+  content: API REST para gestión de libros y reservas
+  type: text/markdown
+bundled: false
+extensions:
+  bruno:
+    ignore:
+      - node_modules
+      - .git

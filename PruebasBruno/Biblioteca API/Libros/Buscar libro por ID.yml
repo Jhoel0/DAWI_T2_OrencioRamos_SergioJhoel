@@ -1,0 +1,103 @@
+info:
+  name: Buscar libro por ID
+  type: http
+  seq: 3
+  tags:
+    - Libros
+
+http:
+  method: GET
+  url: "{{baseUrl}}/api/libros/:id"
+  params:
+    - name: id
+      value: "1"
+      type: path
+      description: Identificador del libro
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response
+    description: Libro encontrado
+    request:
+      url: "{{baseUrl}}/api/libros/:id"
+      method: GET
+      params:
+        - name: id
+          value: "1"
+          type: path
+          description: Identificador del libro
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "id": 1,
+            "titulo": "Clean Code",
+            "autor": "Robert C. Martin",
+            "isbn": "9780132350884",
+            "stock": 7
+          }
+  - name: 404 Response
+    description: Libro no encontrado
+    request:
+      url: "{{baseUrl}}/api/libros/:id"
+      method: GET
+      params:
+        - name: id
+          value: "1"
+          type: path
+          description: Identificador del libro
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "timestamp": "",
+            "status": 404,
+            "error": "Not Found",
+            "message": "",
+            "path": "/api/libros/100"
+          }
+  - name: 500 Response
+    description: Error interno del servidor
+    request:
+      url: "{{baseUrl}}/api/libros/:id"
+      method: GET
+      params:
+        - name: id
+          value: "1"
+          type: path
+          description: Identificador del libro
+    response:
+      status: 500
+      statusText: Internal Server Error
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "timestamp": "",
+            "status": 404,
+            "error": "Not Found",
+            "message": "",
+            "path": "/api/libros/100"
+          }

@@ -1,0 +1,93 @@
+info:
+  name: Eliminar un libro
+  type: http
+  seq: 5
+  tags:
+    - Libros
+
+http:
+  method: DELETE
+  url: "{{baseUrl}}/api/libros/:id"
+  params:
+    - name: id
+      value: "1"
+      type: path
+      description: Identificador del libro
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 204 Response
+    description: Libro eliminado correctamente
+    request:
+      url: "{{baseUrl}}/api/libros/:id"
+      method: DELETE
+      params:
+        - name: id
+          value: "1"
+          type: path
+          description: Identificador del libro
+    response:
+      status: 204
+      statusText: No Content
+      body:
+        type: text
+        data: ""
+  - name: 404 Response
+    description: Libro no encontrado
+    request:
+      url: "{{baseUrl}}/api/libros/:id"
+      method: DELETE
+      params:
+        - name: id
+          value: "1"
+          type: path
+          description: Identificador del libro
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "timestamp": "",
+            "status": 404,
+            "error": "Not Found",
+            "message": "",
+            "path": "/api/libros/100"
+          }
+  - name: 500 Response
+    description: Error interno del servidor
+    request:
+      url: "{{baseUrl}}/api/libros/:id"
+      method: DELETE
+      params:
+        - name: id
+          value: "1"
+          type: path
+          description: Identificador del libro
+    response:
+      status: 500
+      statusText: Internal Server Error
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "timestamp": "",
+            "status": 404,
+            "error": "Not Found",
+            "message": "",
+            "path": "/api/libros/100"
+          }

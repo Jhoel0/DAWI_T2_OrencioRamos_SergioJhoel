@@ -1,0 +1,10 @@
+info:
+  name: Libros
+  type: folder
+
+request:
+  auth: inherit
+
+docs:
+  content: Operaciones CRUD de libros
+  type: text/markdown

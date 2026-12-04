@@ -1,0 +1,610 @@
+info:
+  name: Reservar ejemplares de un libro
+  type: http
+  seq: 1
+  tags:
+    - Reservas
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/libros/:id/reservas"
+  params:
+    - name: id
+      value: "1"
+      type: path
+      description: Identificador del libro
+  body:
+    type: json
+    data: |-
+      {
+        "cantidad": 3
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response (Reserva válida)
+    description: Reserva procesada correctamente
+    request:
+      url: "{{baseUrl}}/api/libros/:id/reservas"
+      method: POST
+      params:
+        - name: id
+          value: "1"
+          type: path
+          description: Identificador del libro
+      body:
+        type: json
+        data: |-
+          {
+            "cantidad": 3
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "id": 1,
+            "titulo": "Clean Code",
+            "autor": "Robert C. Martin",
+            "isbn": "9780132350884",
+            "stock": 7
+          }
+  - name: 200 Response (Cantidad negativa)
+    description: Reserva procesada correctamente
+    request:
+      url: "{{baseUrl}}/api/libros/:id/reservas"
+      method: POST
+      params:
+        - name: id
+          value: "1"
+          type: path
+          description: Identificador del libro
+      body:
+        type: json
+        data: |-
+          {
+            "cantidad": -5
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "id": 1,
+            "titulo": "Clean Code",
+            "autor": "Robert C. Martin",
+            "isbn": "9780132350884",
+            "stock": 7
+          }
+  - name: 200 Response (Solicitud superior al stock)
+    description: Reserva procesada correctamente
+    request:
+      url: "{{baseUrl}}/api/libros/:id/reservas"
+      method: POST
+      params:
+        - name: id
+          value: "1"
+          type: path
+          description: Identificador del libro
+      body:
+        type: json
+        data: |-
+          {
+            "cantidad": 100
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "id": 1,
+            "titulo": "Clean Code",
+            "autor": "Robert C. Martin",
+            "isbn": "9780132350884",
+            "stock": 7
+          }
+  - name: 400 Response (Reserva válida)
+    description: Cantidad inválida o JSON incorrecto
+    request:
+      url: "{{baseUrl}}/api/libros/:id/reservas"
+      method: POST
+      params:
+        - name: id
+          value: "1"
+          type: path
+          description: Identificador del libro
+      body:
+        type: json
+        data: |-
+          {
+            "cantidad": 3
+          }
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "timestamp": "",
+            "status": 404,
+            "error": "Not Found",
+            "message": "",
+            "path": "/api/libros/100"
+          }
+  - name: 400 Response (Cantidad negativa)
+    description: Cantidad inválida o JSON incorrecto
+    request:
+      url: "{{baseUrl}}/api/libros/:id/reservas"
+      method: POST
+      params:
+        - name: id
+          value: "1"
+          type: path
+          description: Identificador del libro
+      body:
+        type: json
+        data: |-
+          {
+            "cantidad": -5
+          }
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "timestamp": "",
+            "status": 404,
+            "error": "Not Found",
+            "message": "",
+            "path": "/api/libros/100"
+          }
+  - name: 400 Response (Solicitud superior al stock)
+    description: Cantidad inválida o JSON incorrecto
+    request:
+      url: "{{baseUrl}}/api/libros/:id/reservas"
+      method: POST
+      params:
+        - name: id
+          value: "1"
+          type: path
+          description: Identificador del libro
+      body:
+        type: json
+        data: |-
+          {
+            "cantidad": 100
+          }
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "timestamp": "",
+            "status": 404,
+            "error": "Not Found",
+            "message": "",
+            "path": "/api/libros/100"
+          }
+  - name: 404 Response (Reserva válida)
+    description: Libro no encontrado
+    request:
+      url: "{{baseUrl}}/api/libros/:id/reservas"
+      method: POST
+      params:
+        - name: id
+          value: "1"
+          type: path
+          description: Identificador del libro
+      body:
+        type: json
+        data: |-
+          {
+            "cantidad": 3
+          }
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "timestamp": "",
+            "status": 404,
+            "error": "Not Found",
+            "message": "",
+            "path": "/api/libros/100"
+          }
+  - name: 404 Response (Cantidad negativa)
+    description: Libro no encontrado
+    request:
+      url: "{{baseUrl}}/api/libros/:id/reservas"
+      method: POST
+      params:
+        - name: id
+          value: "1"
+          type: path
+          description: Identificador del libro
+      body:
+        type: json
+        data: |-
+          {
+            "cantidad": -5
+          }
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "timestamp": "",
+            "status": 404,
+            "error": "Not Found",
+            "message": "",
+            "path": "/api/libros/100"
+          }
+  - name: 404 Response (Solicitud superior al stock)
+    description: Libro no encontrado
+    request:
+      url: "{{baseUrl}}/api/libros/:id/reservas"
+      method: POST
+      params:
+        - name: id
+          value: "1"
+          type: path
+          description: Identificador del libro
+      body:
+        type: json
+        data: |-
+          {
+            "cantidad": 100
+          }
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "timestamp": "",
+            "status": 404,
+            "error": "Not Found",
+            "message": "",
+            "path": "/api/libros/100"
+          }
+  - name: 409 Response (Reserva válida)
+    description: No existe stock disponible
+    request:
+      url: "{{baseUrl}}/api/libros/:id/reservas"
+      method: POST
+      params:
+        - name: id
+          value: "1"
+          type: path
+          description: Identificador del libro
+      body:
+        type: json
+        data: |-
+          {
+            "cantidad": 3
+          }
+    response:
+      status: 409
+      statusText: Conflict
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "timestamp": "",
+            "status": 404,
+            "error": "Not Found",
+            "message": "",
+            "path": "/api/libros/100"
+          }
+  - name: 409 Response (Cantidad negativa)
+    description: No existe stock disponible
+    request:
+      url: "{{baseUrl}}/api/libros/:id/reservas"
+      method: POST
+      params:
+        - name: id
+          value: "1"
+          type: path
+          description: Identificador del libro
+      body:
+        type: json
+        data: |-
+          {
+            "cantidad": -5
+          }
+    response:
+      status: 409
+      statusText: Conflict
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "timestamp": "",
+            "status": 404,
+            "error": "Not Found",
+            "message": "",
+            "path": "/api/libros/100"
+          }
+  - name: 409 Response (Solicitud superior al stock)
+    description: No existe stock disponible
+    request:
+      url: "{{baseUrl}}/api/libros/:id/reservas"
+      method: POST
+      params:
+        - name: id
+          value: "1"
+          type: path
+          description: Identificador del libro
+      body:
+        type: json
+        data: |-
+          {
+            "cantidad": 100
+          }
+    response:
+      status: 409
+      statusText: Conflict
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "timestamp": "",
+            "status": 404,
+            "error": "Not Found",
+            "message": "",
+            "path": "/api/libros/100"
+          }
+  - name: 422 Response (Reserva válida)
+    description: Stock insuficiente para la reserva
+    request:
+      url: "{{baseUrl}}/api/libros/:id/reservas"
+      method: POST
+      params:
+        - name: id
+          value: "1"
+          type: path
+          description: Identificador del libro
+      body:
+        type: json
+        data: |-
+          {
+            "cantidad": 3
+          }
+    response:
+      status: 422
+      statusText: Unprocessable Entity
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "timestamp": "",
+            "status": 404,
+            "error": "Not Found",
+            "message": "",
+            "path": "/api/libros/100"
+          }
+  - name: 422 Response (Cantidad negativa)
+    description: Stock insuficiente para la reserva
+    request:
+      url: "{{baseUrl}}/api/libros/:id/reservas"
+      method: POST
+      params:
+        - name: id
+          value: "1"
+          type: path
+          description: Identificador del libro
+      body:
+        type: json
+        data: |-
+          {
+            "cantidad": -5
+          }
+    response:
+      status: 422
+      statusText: Unprocessable Entity
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "timestamp": "",
+            "status": 404,
+            "error": "Not Found",
+            "message": "",
+            "path": "/api/libros/100"
+          }
+  - name: 422 Response (Solicitud superior al stock)
+    description: Stock insuficiente para la reserva
+    request:
+      url: "{{baseUrl}}/api/libros/:id/reservas"
+      method: POST
+      params:
+        - name: id
+          value: "1"
+          type: path
+          description: Identificador del libro
+      body:
+        type: json
+        data: |-
+          {
+            "cantidad": 100
+          }
+    response:
+      status: 422
+      statusText: Unprocessable Entity
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "timestamp": "",
+            "status": 404,
+            "error": "Not Found",
+            "message": "",
+            "path": "/api/libros/100"
+          }
+  - name: 500 Response (Reserva válida)
+    description: Error interno del servidor
+    request:
+      url: "{{baseUrl}}/api/libros/:id/reservas"
+      method: POST
+      params:
+        - name: id
+          value: "1"
+          type: path
+          description: Identificador del libro
+      body:
+        type: json
+        data: |-
+          {
+            "cantidad": 3
+          }
+    response:
+      status: 500
+      statusText: Internal Server Error
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "timestamp": "",
+            "status": 404,
+            "error": "Not Found",
+            "message": "",
+            "path": "/api/libros/100"
+          }
+  - name: 500 Response (Cantidad negativa)
+    description: Error interno del servidor
+    request:
+      url: "{{baseUrl}}/api/libros/:id/reservas"
+      method: POST
+      params:
+        - name: id
+          value: "1"
+          type: path
+          description: Identificador del libro
+      body:
+        type: json
+        data: |-
+          {
+            "cantidad": -5
+          }
+    response:
+      status: 500
+      statusText: Internal Server Error
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "timestamp": "",
+            "status": 404,
+            "error": "Not Found",
+            "message": "",
+            "path": "/api/libros/100"
+          }
+  - name: 500 Response (Solicitud superior al stock)
+    description: Error interno del servidor
+    request:
+      url: "{{baseUrl}}/api/libros/:id/reservas"
+      method: POST
+      params:
+        - name: id
+          value: "1"
+          type: path
+          description: Identificador del libro
+      body:
+        type: json
+        data: |-
+          {
+            "cantidad": 100
+          }
+    response:
+      status: 500
+      statusText: Internal Server Error
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "timestamp": "",
+            "status": 404,
+            "error": "Not Found",
+            "message": "",
+            "path": "/api/libros/100"
+          }
+
+docs: |
+  Verifica la existencia del libro, valida la cantidad solicitada, comprueba el stock disponible y descuenta los ejemplares reservados.

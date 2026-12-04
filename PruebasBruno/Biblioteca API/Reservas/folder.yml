@@ -1,0 +1,10 @@
+info:
+  name: Reservas
+  type: folder
+
+request:
+  auth: inherit
+
+docs:
+  content: Gestión de reservas de ejemplares
+  type: text/markdown
